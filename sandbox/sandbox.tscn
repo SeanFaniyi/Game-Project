@@ -1,0 +1,106 @@
+[gd_scene load_steps=16 format=3 uid="uid://650gam14sgrm"]
+
+[ext_resource type="Script" uid="uid://b6yilxp6xjyyj" path="res://game/player/player.gd" id="1_3h184"]
+[ext_resource type="PackedScene" uid="uid://cqirprvcpkft1" path="res://sandbox/interactable.tscn" id="2_cojph"]
+[ext_resource type="Script" uid="uid://dui5vasglnu7t" path="res://sandbox/test_light.gd" id="4_rvmsc"]
+[ext_resource type="PackedScene" uid="uid://dly3cf2yic7pe" path="res://sandbox/switch.tscn" id="6_4igfu"]
+[ext_resource type="PackedScene" uid="uid://dpdshj8n4j4a8" path="res://sandbox/test_event.tscn" id="7_44b12"]
+[ext_resource type="Script" uid="uid://mk7b5ba255f8" path="res://sandbox/test_events/test_event_a.gd" id="8_4igfu"]
+[ext_resource type="Script" uid="uid://dwyjasrdexii3" path="res://sandbox/test_events/test_event_b.gd" id="9_a5v1b"]
+[ext_resource type="Script" uid="uid://dc52ud8g6cmve" path="res://sandbox/test_events/test_event_c.gd" id="10_4uipt"]
+[ext_resource type="Script" uid="uid://b3vlhhq51yi03" path="res://sandbox/network_test.gd" id="11_4igfu"]
+[ext_resource type="Script" uid="uid://b7e5rn6nd33w" path="res://core/events/linear_event_sequencer.gd" id="11_tg2a7"]
+[ext_resource type="Script" uid="uid://bdfltc6tposwb" path="res://sandbox/enable_switches_event.gd" id="12_a5v1b"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3bkm"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3h184"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cojph"]
+size = Vector3(29.0898, 0.11377, 27.2209)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p7lbm"]
+
+[node name="Sandbox" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.0847561, 0.996402, -8.34833e-09, 0.982262, -0.0835533, 0.16787, 0.167266, -0.014228, -0.985809, -17.3046, 20.6056, -50.4034)
+
+[node name="TestEvent" parent="." instance=ExtResource("7_44b12")]
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Player" type="CharacterBody3D" parent="Players"]
+script = ExtResource("1_3h184")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Players/Player"]
+shape = SubResource("CapsuleShape3D_f3bkm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Players/Player"]
+mesh = SubResource("CapsuleMesh_3h184")
+
+[node name="Camera3D" type="Camera3D" parent="Players/Player"]
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="Players/Player/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0267534, 0.106622, 0.0405233)
+target_position = Vector3(0, 0, -3.5)
+
+[node name="World" type="Node" parent="."]
+
+[node name="TestLight" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.96781, 0.373297, -2.6361)
+visible = false
+light_energy = 4.352
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 1.0
+light_specular = 1.567
+script = ExtResource("4_rvmsc")
+
+[node name="Floor" type="StaticBody3D" parent="World"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.441835, -2.08295, -3.25706)
+shape = SubResource("BoxShape3D_cojph")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Floor"]
+transform = Transform3D(29.0098, 0, 0, 0, 0.487229, 0, 0, 0, 27.3314, 0.296261, -2.18404, -3.2272)
+mesh = SubResource("BoxMesh_p7lbm")
+
+[node name="Interactable" parent="World" node_paths=PackedStringArray("event") instance=ExtResource("2_cojph")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.024, -1.30481, -2.52094)
+event = NodePath("../../Events/TestEventA")
+object_id = &"interact_01"
+
+[node name="Switch" parent="World" groups=["test_switch"] instance=ExtResource("6_4igfu")]
+transform = Transform3D(0.938758, 0, 0.344577, 0, 1, 0, -0.344577, 0, 0.938758, 10.7405, -2.28035, 0)
+object_id = &"switch_01"
+
+[node name="Events" type="Node" parent="."]
+
+[node name="TestEventA" type="Node" parent="Events"]
+script = ExtResource("8_4igfu")
+
+[node name="TestEventB" type="Node" parent="Events"]
+script = ExtResource("9_a5v1b")
+
+[node name="TestEventC" type="Node" parent="Events"]
+script = ExtResource("10_4uipt")
+
+[node name="TestSequence" type="Node" parent="Events" node_paths=PackedStringArray("events")]
+script = ExtResource("11_tg2a7")
+events = [NodePath("../TestEventC")]
+
+[node name="TestSequence2" type="Node" parent="Events" node_paths=PackedStringArray("events")]
+script = ExtResource("11_tg2a7")
+events = [NodePath("../TestEventA"), NodePath("../TestEventB")]
+
+[node name="EnableSwitchesEvent" type="Node" parent="Events"]
+script = ExtResource("12_a5v1b")
+target_id = &"switch_01"
+
+[node name="UI" type="Node" parent="."]
+
+[node name="Network" type="Node" parent="."]
+script = ExtResource("11_4igfu")

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmn2shuoom8cf"]
+
+[ext_resource type="Script" uid="uid://sxulic6py28i" path="res://game/player/network_player.gd" id="1_8ds0d"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_iyadq"]
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1_8ds0d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_iyadq")

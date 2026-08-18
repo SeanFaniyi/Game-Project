@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpdshj8n4j4a8"]
+
+[ext_resource type="Script" uid="uid://beam6ii2i6vso" path="res://sandbox/test_event.gd" id="1_evrcr"]
+
+[node name="TestEvent" type="Node"]
+script = ExtResource("1_evrcr")
